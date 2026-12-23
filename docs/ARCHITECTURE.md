@@ -42,3 +42,20 @@ application built using Maven and packaged to run in a Docker container.
 3. The stored mapping is looked up using that code.
 4. If a match is found, the visitor is redirected to the original URL.
 5. If no match is found, the application returns an appropriate error response.
+
+## Build and Deployment
+
+- The project is built with Maven using Java 17 and Spring Boot.
+- The packaged application runs on port `8080`.
+- The `Dockerfile` in the repository root builds a container image for the
+  application, so it can be started with Docker without a local Java setup.
+- The CI/CD workflow under `.github/workflows` runs automatically on pushes
+  and pull requests, helping catch build problems before changes are merged.
+
+## Future Improvements
+
+- Support for custom short aliases chosen by the user
+- Expiry dates for short links
+- Click counts and basic analytics for each short link
+- Rate limiting to prevent abuse of the shortening endpoint
+- A simple web page for creating and managing short links
