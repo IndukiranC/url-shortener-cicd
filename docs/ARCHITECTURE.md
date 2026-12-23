@@ -24,3 +24,21 @@ application built using Maven and packaged to run in a Docker container.
 | Storage layer | Keeps the mapping between short codes and original URLs |
 | Docker | Packages the application so it runs the same way in every environment |
 | GitHub Actions | Automates the build and checks for the project |
+
+## Request Flow
+
+### Creating a short URL
+
+1. The user submits a long URL to the application.
+2. The application validates the submitted URL.
+3. A short code is generated for the URL.
+4. The short code and the original URL are stored together.
+5. The generated short link is returned to the user.
+
+### Opening a short URL
+
+1. A visitor opens the short link in a browser.
+2. The application extracts the short code from the request.
+3. The stored mapping is looked up using that code.
+4. If a match is found, the visitor is redirected to the original URL.
+5. If no match is found, the application returns an appropriate error response.
